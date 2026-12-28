@@ -1,0 +1,20 @@
+name: Check scripts
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ShellCheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+      - name: Check every shell script
+        run: |
+          find . -name '*.sh' -print0 | while IFS= read -r -d '' file; do
+            echo "Checking $file"
+            bash -n "$file"
+            shellcheck --severity=warning "$file"
+          done
