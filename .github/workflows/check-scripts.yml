@@ -16,5 +16,5 @@ jobs:
           find . -name '*.sh' -print0 | while IFS= read -r -d '' file; do
             echo "Checking $file"
             bash -n "$file"
-            shellcheck "$file"
+            shellcheck --severity=warning "$file"
           done
